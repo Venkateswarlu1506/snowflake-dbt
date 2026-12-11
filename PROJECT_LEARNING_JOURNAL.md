@@ -437,3 +437,44 @@ Production support includes alert triage, runbooks, incident severity, root-caus
 - **Branch model:** `main`, `develop`, feature branches, release branches and hotfix branches.
 - **Not yet implemented:** Branch protection, environment resources, GitHub Actions workflows, deployment approvals, CI/CD and environment-specific configuration.
 - **Next implementation point:** Establish local development standards and the Git branching workflow before building the first production-style pipeline. Environment resources will be provisioned progressively when the corresponding Azure/Snowflake setup lessons begin.
+
+
+---
+
+## Day 1 — Data engineering lifecycle, SDLC, Agile, Git and environments
+
+### Learning objectives
+- Distinguish the data engineering lifecycle from the software development lifecycle (SDLC).
+- Explain the difference between Git branches and deployed environments.
+- Understand why feature branches, pull requests and protected production code are used.
+- Explain why the same tested release is promoted through DEV, UAT and PROD.
+- Begin troubleshooting environment-specific deployment failures.
+
+### Concepts covered
+- Data engineering lifecycle: data generation, ingestion, storage, transformation, serving, consumption and governance.
+- SDLC: requirements, design, development, testing, review, deployment, monitoring and maintenance.
+- Agile delivery: epics, user stories, tasks, sprints, acceptance criteria and Definition of Done.
+- Branches represent source-code development/version history; environments are isolated deployed infrastructure and runtime configuration.
+- Planned simplified GitFlow: `main`, `develop`, short-lived `feature/*`, `release/*` and `hotfix/*`.
+- Planned promotion: `develop` to DEV; release branch to UAT; approved, same tested release to PROD.
+- Troubleshooting DEV-success/UAT-failure by checking release identity, configuration, secrets/permissions, source data/schema, dependencies, parameters and logs.
+
+### Learner assessment and feedback
+1. Data engineering lifecycle vs SDLC — correct understanding: data engineering describes how data moves to business use; SDLC describes how the team builds, tests, deploys and maintains software.
+2. Git branch vs environment — mostly correct. Refinement: a branch is a line of source-code development/version history, not a runtime environment. An environment is where deployed code and its configuration/resources run.
+3. Feature branches — correct. They isolate changes, protect production-approved code, enable parallel work, and support testing and review before merging.
+4. Same release promotion — correct. The goal is to avoid discrepancies by promoting the exact tested commit/build artifact rather than manually changing code between environments.
+5. DEV succeeds but UAT fails — answer needs more detail. First verify that UAT received the same intended release; then compare environment configuration, secrets and permissions, source data/schema, dependencies, parameters and execution logs to isolate the cause.
+
+### Key decisions and implementation status
+- Continue with the simplified GitFlow strategy already defined in this journal.
+- Do not create permanent Git branches named `dev`, `uat` or `prod`; these are deployment environments, not branch names.
+- Do not provision paid Azure or Snowflake resources during the initial local setup.
+- Next: establish local Windows development standards, Git configuration, repository clone, Python virtual environment and project structure. Cloud environments will be introduced later with cost and security considerations.
+
+### Revision questions
+- Explain the difference between a data engineering lifecycle and SDLC.
+- Explain branch versus environment using a concrete example.
+- Describe the feature-branch-to-pull-request workflow.
+- Explain artifact promotion across DEV, UAT and PROD.
+- List the first checks when a deployment works in DEV but fails in UAT.

@@ -1,0 +1,290 @@
+# Enterprise Retail Data Engineering Project — Learning & Build Journal
+
+> **Purpose:** This is the single master document for the project. We will keep updating this file as lessons are taught, implementation is completed, tests are run, and decisions are made. Do not create separate lesson notes unless we later agree to change this rule.
+
+## 1. Project at a glance
+
+- **Project:** Enterprise Retail & E-commerce Data Platform
+- **Repository:** https://github.com/Venkateswarlu1506/snowflake-dbt
+- **Primary goal:** Build an end-to-end, enterprise-style data platform while learning the concepts and preparing for technical interviews and relevant exams.
+- **Study capacity:** Approximately 1–1.5 hours per day.
+- **Planning horizon:** 120 days as an initial estimate; adjust based on demonstrated understanding and available time. This is not a guarantee of job or interview outcomes.
+
+### Business scenario
+
+Build a retail analytics platform that integrates:
+
+- Structured data: customers, orders, products, payments and inventory from SQL Server and CSV files.
+- Semi-structured data: REST API responses, order tracking events and nested JSON.
+- Unstructured data: invoices, customer reviews, delivery documents and selected PDF/TXT/image files.
+
+Keep original unstructured files in the data lake. Extract useful text and metadata where appropriate; do not force raw documents or images into relational tables.
+
+## 2. Target architecture
+
+**Source systems → Azure Data Factory (ADF) → Azure Data Lake Storage Gen2 (ADLS Gen2) landing/raw → Snowflake RAW → Snowflake STAGING/CORE → dbt MARTS → Power BI**
+
+Cross-cutting requirements: security, access control, auditability, monitoring, data quality, retries, restartability, idempotency, lineage, performance and cost management.
+
+### Technology choices (initial baseline)
+
+| Area | Selected technology | Role |
+|---|---|---|
+| Source systems | SQL Server, CSV, REST APIs, PDF/TXT/images | Operational and external data |
+| Ingestion/orchestration | Azure Data Factory | Primary ingestion and orchestration |
+| Data lake | Azure Data Lake Storage Gen2 | Landing, raw, processed and archive storage |
+| Cloud data platform | Snowflake | Central warehouse and data processing |
+| Programming | Python | API ingestion, document extraction, validation and utilities |
+| Snowflake processing | Snowflake SQL, COPY INTO, Snowpipe, Streams, Tasks, Dynamic Tables and Snowpark Python | Loading and selected platform-native processing |
+| Analytics transformation | dbt Core + dbt-snowflake | Governed staging/core/mart transformations |
+| Version control | GitHub | Source control, documentation and collaboration |
+| CI/CD | GitHub Actions | Automated checks and deployment workflow |
+| Reporting | Power BI | Business dashboards |
+
+**Design principle:** ADF is the primary orchestrator; dbt owns analytics transformation; Snowflake-native features are used where they add clear value. Avoid implementing the same transformation logic in multiple tools.
+
+### Snowflake database and schema plan
+
+Database: `RETAIL_DW`
+
+- `RAW` — raw/bronze ingested data.
+- `STAGING` — standardized and lightly cleaned/silver data.
+- `CORE` — reusable business entities and integrated silver data.
+- `MARTS` — business-ready gold facts, dimensions and aggregates managed by dbt.
+- `DOCUMENTS` — extracted document text and metadata.
+- `AUDIT` — pipeline runs, load statistics, reconciliation and operational records.
+
+Original document files remain in ADLS; Snowflake stores extracted content and metadata when useful.
+
+## 3. How every lesson will be taught
+
+For each topic, cover the following, as relevant:
+
+1. What it is and why it exists.
+2. How it works internally and in a real pipeline.
+3. Alternatives and their trade-offs.
+4. When each alternative is appropriate.
+5. Which option this project uses and why.
+6. Architecture and end-to-end data flow.
+7. Hands-on implementation in this repository.
+8. Validation: normal loads, inserts, updates, deletes, duplicates, schema changes, failures and restart/recovery.
+9. Troubleshooting and operational considerations.
+10. Interview questions: basic, intermediate, advanced and scenario-based, with answers and reasoning.
+11. Update this journal with the concept, decision, commands/code references, test evidence and open questions.
+12. Short assessment and revision.
+
+Label each topic as:
+- **Implemented:** built and tested in this project.
+- **Comparison / study:** learned and compared, but not implemented unless needed.
+- **Interview / exam priority:** important knowledge even if not used directly in the project.
+
+Do not treat interview preparation as memorizing definitions. Explain the reasoning behind design choices.
+
+## 4. Daily study routine
+
+### Standard 60-minute session
+- 20 minutes: concept and comparison.
+- 25 minutes: hands-on implementation.
+- 10 minutes: interview questions and scenarios.
+- 5 minutes: revision and journal update.
+
+### Optional 90-minute session
+Use the additional time for deeper implementation, test cases, troubleshooting or scenario questions.
+
+At the end of each session, record what was completed and the exact next action. If a concept is not understood, revisit it before moving forward.
+
+## 5. Initial 120-day roadmap
+
+The schedule is a guide, not a deadline. Adjust pace according to practical results.
+
+| Phase | Days | Focus | Expected deliverable |
+|---|---:|---|---|
+| 1 | 1–10 | Data engineering fundamentals, architecture, Azure/ADLS/Snowflake overview, Git and local setup | Working learning environment and architecture understanding |
+| 2 | 11–25 | SQL and Python foundations for data engineering | SQL practice and reusable Python utilities |
+| 3 | 26–45 | ADF and ADLS: ingestion, orchestration, incremental loads, security and monitoring | Source-to-ADLS pipelines |
+| 4 | 46–60 | Snowflake foundations, stages, file formats, COPY, Snowpipe and semi-structured data | RAW/bronze ingestion |
+| 5 | 61–70 | Advanced Snowflake: Streams, Tasks, Dynamic Tables, Snowpark, SCD, audit and recovery | Incremental processing and operational controls |
+| 6 | 71–85 | dbt, dimensional modelling, tests, snapshots, macros and documentation | Staging, core and mart models |
+| 7 | 86–95 | Unstructured data, data quality, Git workflows and CI/CD | Document processing and automated checks |
+| 8 | 96–105 | End-to-end integration, Power BI, reconciliation, monitoring, security and optimization | Integrated platform and dashboards |
+| 9 | 106–120 | Interview/exam revision, troubleshooting and mock scenarios | Project walkthrough and readiness assessment |
+
+### Phase 1 — fundamentals and setup (Days 1–10)
+- Data engineering lifecycle and responsibilities.
+- ETL vs ELT; batch vs streaming; structured vs semi-structured vs unstructured.
+- Data lake, warehouse, lakehouse and medallion architecture.
+- Azure fundamentals, ADLS Gen2, Snowflake architecture and Git/GitHub.
+- Local development setup and environment safety.
+
+### Phase 2 — SQL and Python (Days 11–25)
+- SQL filtering, grouping, joins, subqueries, CTEs and set operators.
+- Window functions: ROW_NUMBER, RANK, DENSE_RANK, LAG and LEAD.
+- NULL handling, CASE, date/string functions, MERGE and deduplication.
+- Keys, constraints, normalization, transactions, views and stored procedures.
+- Query plans and optimization fundamentals.
+- Python types, collections, functions, modules, file handling, CSV/JSON, APIs, exceptions, logging, Pandas, connectors and pytest.
+
+### Phase 3 — ADF and ADLS (Days 26–45)
+- ADF architecture, integration runtimes, linked services, datasets and Copy Activity.
+- Lookup, ForEach, If Condition, Get Metadata, parameters, variables and dynamic content.
+- Triggers, dependencies, retries, monitoring and error handling.
+- Full vs incremental loads; watermark vs CDC vs SQL Server Change Tracking.
+- Metadata-driven pipelines, REST pagination, Key Vault and managed identity.
+- Azure IR vs self-hosted IR; schedule vs tumbling-window triggers; sequential vs parallel execution.
+- ADLS containers, folder conventions, partitioning, file formats, ACLs, lifecycle and security.
+
+### Phase 4 — Snowflake ingestion and architecture (Days 46–60)
+- Databases, schemas, tables, virtual warehouses and access basics.
+- Internal vs external stages; file formats; COPY INTO; Snowpipe.
+- VARIANT, parsing and FLATTEN.
+- Micro-partitions, pruning, clustering and query profile basics.
+- Time Travel, cloning, table types, caching, resource monitors and warehouse sizing.
+- COPY INTO vs Snowpipe; scale-up vs scale-out; clustering vs pruning.
+
+### Phase 5 — advanced Snowflake (Days 61–70)
+- MERGE, Streams, Tasks and task graphs.
+- Dynamic Tables, procedures, UDFs and Snowpark Python.
+- Transactions, SCD Type 1/Type 2, idempotency and deduplication.
+- Audit, reconciliation, recovery, performance and cost.
+- Streams vs Tasks; Tasks vs Dynamic Tables; SQL vs Snowpark; SCD1 vs SCD2.
+
+### Phase 6 — dbt and data modelling (Days 71–85)
+- Sources, refs, models, materializations and project configuration.
+- Views, tables, incremental and ephemeral models.
+- Snapshots, generic/singular tests, macros/Jinja, seeds and packages.
+- Documentation, lineage, source freshness, environments and commands.
+- Star vs snowflake schema, facts/dimensions, grain, surrogate keys and conformed dimensions.
+
+### Phase 7 — unstructured data, quality and automation (Days 86–95)
+- PDF/TXT extraction and document metadata; image/document processing options.
+- Schema evolution, quarantine, validation and data quality.
+- Git branches, commits, pull requests and code review.
+- GitHub Actions, CI/CD, environment configuration and secrets.
+- Logging, monitoring, alerts and lineage.
+
+### Phase 8 — end-to-end integration (Days 96–105)
+- Connect ingestion, lake, Snowflake and dbt workflows.
+- Build Power BI sales, customer, inventory and product reporting.
+- Scheduling, dependencies, audit, reconciliation and failure handling.
+- Review security, cost and performance.
+
+### Phase 9 — interview and exam preparation (Days 106–120)
+- SQL/Python, ADF/ADLS, Snowflake and dbt revision.
+- Architecture and design trade-offs.
+- Scenario-based troubleshooting and production support.
+- Mock interviews and a clear project walkthrough.
+- For any certification-specific plan, verify the current official exam name and syllabus before relying on it.
+
+## 6. Important comparison topics to retain
+
+These comparisons must be explicitly taught, even if only one option is implemented:
+
+- ETL vs ELT; batch vs streaming.
+- Full/bulk vs incremental ingestion.
+- Watermark vs CDC vs Change Tracking.
+- Azure IR vs self-hosted IR.
+- ADF schedule vs tumbling-window triggers.
+- ADF Lookup vs Get Metadata; sequential vs parallel.
+- ADLS folder partitioning and file formats.
+- Snowflake COPY INTO vs Snowpipe; internal vs external stages.
+- Snowflake table types; warehouse scale-up vs scale-out.
+- Micro-partition pruning vs clustering.
+- Streams vs Tasks; Tasks vs Dynamic Tables.
+- SQL stored procedures vs Snowpark.
+- SCD Type 1 vs Type 2.
+- dbt view vs table vs incremental vs ephemeral materializations.
+- Star schema vs snowflake schema.
+- Git branching and deployment strategies.
+
+For incremental ingestion, the intended project pattern is to perform an initial historical bulk load, then incremental loads where source capabilities allow. Start with a watermark approach for suitable entities, then study and implement CDC/Change Tracking where supported. Design for updates/deletes, duplicate delivery, failed runs, restartability and idempotency.
+
+## 7. Progress tracker
+
+Update this table after each study session. Do not mark a topic complete until its practical or assessment criteria have been met.
+
+| Phase | Status | Evidence / notes |
+|---|---|---|
+| 1. Fundamentals and setup | Not started | |
+| 2. SQL and Python | Not started | |
+| 3. ADF and ADLS | Not started | |
+| 4. Snowflake ingestion | Not started | |
+| 5. Advanced Snowflake | Not started | |
+| 6. dbt and modelling | Not started | |
+| 7. Documents, quality and CI/CD | Not started | |
+| 8. End-to-end integration | Not started | |
+| 9. Interview and exam preparation | Not started | |
+
+## 8. Session-by-session learning log
+
+Append a new entry after every lesson. Keep prior entries; do not replace the history.
+
+### Session 0 — project charter and learning approach
+- **Status:** Project scope and learning method agreed.
+- **Project:** Enterprise Retail & E-commerce Data Platform.
+- **Repository:** `Venkateswarlu1506/snowflake-dbt`.
+- **Working agreement:** Maintain this single master journal as the ongoing record.
+- **Environment known so far:** Windows 11; GitHub available; Python available; Azure and Snowflake accounts not yet set up.
+- **Daily time budget:** 1–1.5 hours maximum.
+- **Next session:** Day 1 — data engineering lifecycle, what a data engineer does, and how the retail platform will use data from source to report.
+- **Open setup items:** Confirm local Python/Git versions and plan Azure/Snowflake account setup when needed. Never put passwords, access tokens, private keys or other secrets in this file.
+
+### Reusable session entry template
+
+Copy this template at the end of the file after each session:
+
+#### Day N — [topic]
+- **Date:**
+- **Time spent:**
+- **Learning objectives:**
+- **Concepts explained:**
+- **How it works:**
+- **Alternatives and comparison:**
+- **Project decision and reason:**
+- **Implementation completed:**
+- **Files/code changed:**
+- **Tests performed and results:**
+- **Failures / troubleshooting:**
+- **Interview questions practised:**
+- **Assessment result / gaps:**
+- **Status:** Not started / In progress / Completed
+- **Next session — exact first action:**
+
+## 9. Architecture decision record (ADR) log
+
+Record material decisions here with context and trade-offs.
+
+| ADR | Decision | Reason | Status |
+|---|---|---|---|
+| ADR-001 | Use ADF as primary ingestion/orchestration | Central orchestration for the Azure-based ingestion path | Accepted |
+| ADR-002 | Use ADLS Gen2 for landing and raw file retention | Separates durable source data from warehouse transformations | Accepted |
+| ADR-003 | Use Snowflake as the central analytical platform | Centralized cloud warehouse and processing | Accepted |
+| ADR-004 | Use dbt for analytics transformations | Versioned, testable and documented transformation layer | Accepted |
+| ADR-005 | Use Python for APIs, document processing and specialized validation | Flexible support for tasks not best expressed as SQL/ADF activities | Accepted |
+| ADR-006 | Keep unstructured originals in ADLS and load extracted metadata/text as needed | Preserves source artifacts without forcing them into relational tables | Accepted |
+| ADR-007 | Start with bulk historical load, then incremental ingestion where supported | Practical initial load and efficient ongoing processing | Accepted |
+
+For each new ADR, add: context/problem, options considered, decision, consequences/trade-offs, implementation status and date.
+
+## 10. Quality gates and readiness targets
+
+Use these as learning targets, not guarantees:
+
+- SQL: 80% on topic assessments.
+- Python: 75%.
+- ADF/ADLS: 80%.
+- Snowflake: 80%.
+- dbt: 75%.
+- Data engineering fundamentals: 80%.
+- Able to explain the complete architecture, data flow and design decisions.
+- Able to troubleshoot realistic pipeline and data-quality scenarios.
+
+## 11. Rules for maintaining this journal
+
+1. This is the one master learning/build document.
+2. Update it at the end of every session.
+3. Record what was actually implemented separately from what was only discussed.
+4. Include test evidence and unresolved issues; never claim an untested feature works.
+5. Record alternatives and why the project selected one approach.
+6. Keep commands and code snippets useful and reproducible; reference repository paths.
+7. Never store secrets or personal credentials.
+8. At the beginning of a new session, resume from the latest **Next session — exact first action** entry.

@@ -288,3 +288,152 @@ Use these as learning targets, not guarantees:
 6. Keep commands and code snippets useful and reproducible; reference repository paths.
 7. Never store secrets or personal credentials.
 8. At the beginning of a new session, resume from the latest **Next session — exact first action** entry.
+
+
+## 12. Enterprise software engineering and release-management model
+
+This project will be engineered and operated like a professional software product, not as a set of disconnected tutorials. Every pipeline, SQL model, Python package, ADF asset, dbt model, test and deployment configuration must follow a controlled development lifecycle.
+
+### 12.1 Git branching strategy
+
+Use a simplified GitFlow-style strategy with protected long-lived branches:
+
+| Branch | Purpose | Deployment / use |
+|---|---|---|
+| `main` | Production-approved code only | Production release source |
+| `develop` | Integrated next-release code | DEV deployment |
+| `feature/<ticket>-<short-name>` | One feature or change per branch | Local development and PR checks |
+| `release/<version>` | Stabilization of a planned release | UAT deployment and business validation |
+| `hotfix/<ticket>-<short-name>` | Urgent production correction | Fast-tracked validation and production release |
+
+Typical flow:
+1. Create a feature branch from `develop`.
+2. Implement a small, focused change; run local checks and tests.
+3. Push the branch and open a pull request into `develop`.
+4. CI runs formatting, linting, unit tests, dbt checks and relevant static validation.
+5. Review and approve the PR; merge to `develop`.
+6. Deploy the integrated build to DEV and run integration/data-quality tests.
+7. Cut a release branch from the tested `develop` commit.
+8. Deploy that release candidate to UAT; run business acceptance, reconciliation and regression tests.
+9. After approval, merge the release to `main`, tag the release and deploy the same artifact/commit to PROD.
+10. Merge release fixes back into `develop`. For a production emergency, branch from `main`, validate the hotfix, release it, then merge it back into `develop`.
+
+**Important:** Branches are code-management boundaries; DEV/UAT/PROD are runtime environments. Do not create permanent branches named `dev`, `uat` and `prod` merely to represent environments. That pattern can cause code drift. Use feature/release branches and deploy approved commits into isolated environments.
+
+### 12.2 Pull request and repository controls
+
+- Protect `main` and `develop`; prohibit direct pushes for normal work.
+- Require pull requests, successful CI checks and at least one review where team size permits.
+- Require resolved review conversations and up-to-date branches before merge.
+- Use meaningful commit messages and link changes to work items/issues.
+- Keep changes small and reversible.
+- Add CODEOWNERS for critical areas when ownership is established.
+- Use tags/releases to identify production versions.
+- Never commit credentials, tokens, private keys, connection strings or real customer data.
+- Use `.gitignore`, secret scanning and dependency/security scanning where available.
+
+For this solo learning project, simulate the review gate with a PR and self-review; retain the same process so it can scale to a team.
+
+### 12.3 Environment separation
+
+Each environment must have its own configuration, identities, permissions, data boundaries and deployment target.
+
+| Component | DEV | UAT | PROD |
+|---|---|---|---|
+| Azure | Development resource group/resources | UAT resource group/resources | Production resource group/resources |
+| ADLS Gen2 | Dev storage/container paths | UAT storage/container paths | Prod storage/container paths |
+| ADF | Dev factory or isolated dev workspace | UAT factory | Production factory |
+| Snowflake | Dev database/roles/warehouse | UAT database/roles/warehouse | Prod database/roles/warehouse |
+| dbt | Dev target/schema | UAT target/schema | Prod target/schema |
+| Secrets | Dev Key Vault / identity | UAT Key Vault / identity | Prod Key Vault / identity |
+| Power BI | Development workspace | UAT workspace | Production workspace |
+| Data | Synthetic or masked development data | Representative masked/test data | Approved governed production data |
+
+Use separate Azure resource groups and storage boundaries. For strongest production isolation, use separate Snowflake accounts per environment where budget and organizational controls allow. For a cost-conscious learning setup, separate databases, schemas, warehouses, roles and storage integrations can simulate isolation within one Snowflake account; document this as a learning compromise, not equivalent to account-level isolation.
+
+Never allow DEV jobs or credentials to write to PROD. Use least-privilege service identities and separate secrets per environment.
+
+### 12.4 Configuration and secrets
+
+- Keep environment-specific values in configuration, not hard-coded in pipeline logic.
+- Parameterize storage accounts/containers, Snowflake database/schema/warehouse, integration endpoints and runtime settings.
+- Store secrets in Azure Key Vault or an approved secret manager.
+- Use managed identities or workload identity federation/OIDC where supported; avoid long-lived credentials.
+- GitHub Actions should use protected environments and scoped permissions. Require manual approval for production deployment.
+- Do not put secrets in this journal, source files, logs, screenshots or commit history.
+
+### 12.5 CI and CD responsibilities
+
+**Continuous Integration (CI) on feature pull requests:**
+- Python formatting/linting and unit tests.
+- SQL/dbt parsing and compilation.
+- dbt unit/generic tests where applicable.
+- YAML/JSON and configuration validation.
+- Secret/dependency/security checks.
+- ADF template or asset validation where applicable.
+- Build a versioned release artifact where the deployment design requires it.
+
+**Continuous Delivery/Deployment (CD):**
+- Deploy the approved commit/artifact to DEV automatically after merge.
+- Promote a tested release candidate to UAT.
+- Require UAT/business approval before PROD.
+- Deploy the exact approved release to PROD; do not rebuild or manually edit source code between environments.
+- Run post-deployment smoke tests and data reconciliation.
+- Maintain rollback/recovery instructions and release history.
+
+### 12.6 Data engineering-specific quality gates
+
+A pipeline is not production-ready merely because it ran successfully. Add checks for:
+- Source-to-target row counts and control totals.
+- Schema drift and unexpected columns/types.
+- Nulls, uniqueness, referential integrity and accepted values.
+- Duplicate delivery and idempotent re-runs.
+- Late-arriving and out-of-order data.
+- Inserts, updates and deletes.
+- Watermark correctness and CDC recovery.
+- Partial failures, retries and restartability.
+- Data freshness, SLA and volume anomalies.
+- Access permissions, PII handling and audit history.
+
+Use synthetic data in DEV. Use masked or approved test data in UAT. Production data access must be restricted and audited.
+
+### 12.7 Platform-specific release notes
+
+- **ADF:** Use a collaboration branch for development and the generated publish artifact/branch (commonly `adf_publish`) as part of the ADF deployment mechanism. Treat generated deployment output differently from hand-maintained application source; deploy parameterized templates through controlled pipelines. We will verify the exact ADF Git/publish workflow during the ADF phase.
+- **dbt:** Use environment-specific profiles/targets and schemas; keep credentials out of `profiles.yml` in Git. Run parse/compile/tests in CI and deploy models to the matching Snowflake environment.
+- **Snowflake:** Version DDL and migration scripts; deploy roles/grants and objects in a repeatable, reviewed order. Use least privilege and environment-specific variables.
+- **Python:** Package dependencies, pin versions, test modules, and promote the same build through environments.
+- **Power BI:** Separate workspaces and use controlled deployment/promotion with environment-specific connections.
+
+### 12.8 Release and operations lifecycle
+
+For each release, record:
+- Release identifier, commit SHA and included changes.
+- CI results and approvals.
+- DEV integration test evidence.
+- UAT business sign-off and reconciliation results.
+- PROD deployment time and operator/automation identity.
+- Smoke-test results, monitoring status and rollback plan.
+- Incidents, defects and follow-up actions.
+
+Production support includes alert triage, runbooks, incident severity, root-cause analysis, backfills, safe reprocessing, data correction approvals and post-incident actions.
+
+### 12.9 Engineering standards we will implement progressively
+
+- Consistent naming conventions and folder structure.
+- Reusable, modular and parameterized pipelines.
+- Idempotent ingestion and deterministic transformations.
+- Automated tests at Python, SQL, dbt and pipeline levels.
+- Structured logs, correlation/run IDs and audit tables.
+- Data contracts and documented schemas.
+- Peer review and traceable changes.
+- Infrastructure/configuration as code where appropriate.
+- Repeatable deployments and rollback/recovery procedures.
+- Architecture decision records for material design choices.
+
+### 12.10 Implementation status
+
+- **Agreed target:** Professional DEV → UAT → PROD lifecycle with Git-based change control.
+- **Branch model:** `main`, `develop`, feature branches, release branches and hotfix branches.
+- **Not yet implemented:** Branch protection, environment resources, GitHub Actions workflows, deployment approvals, CI/CD and environment-specific configuration.
+- **Next implementation point:** Establish local development standards and the Git branching workflow before building the first production-style pipeline. Environment resources will be provisioned progressively when the corresponding Azure/Snowflake setup lessons begin.

@@ -100,7 +100,7 @@ The individual checks returned the same values. The GitHub-provided noreply addr
 | Git version verified | Complete |
 | Git executable path verified | Complete |
 | Git identity configured | Complete |
-| Repository cloned locally | Pending |
+| Repository cloned locally | Complete — `C:\\Users\\gundl\\source\\repos\\snowflake-dbt` |
 | Python environment verified | Pending |
 | Project structure created | Pending |
 | Feature branch workflow practised | Pending |
@@ -108,3 +108,27 @@ The individual checks returned the same values. The GitHub-provided noreply addr
 ---
 
 **Current checkpoint:** Git for Windows 2.56.1.windows.2 is installed and available at `C:\Program Files\Git\cmd\git.exe`. Global author name and GitHub noreply email are configured and verified.
+
+## 7. Repository clone and verification
+
+Cloned the GitHub repository into `C:\\Users\\gundl\\source\\repos\\snowflake-dbt` and entered that directory in PowerShell.
+
+Commands and actual verification:
+
+```powershell
+git branch --show-current
+# main
+
+git status
+# On branch main
+# Your branch is up to date with 'origin/main'.
+# nothing to commit, working tree clean
+
+git remote -v
+# origin  https://github.com/Venkateswarlu1506/snowflake-dbt.git (fetch)
+# origin  https://github.com/Venkateswarlu1506/snowflake-dbt.git (push)
+```
+
+**Result:** Local clone exists, current branch is `main`, `origin` points to the intended GitHub repository, and the working tree is clean and synchronized with `origin/main` at the time of verification.
+
+**Next exact action:** Check the installed Python launcher and interpreter with `py --version`, `python --version` and `where.exe python` from the repository directory.

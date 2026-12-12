@@ -377,3 +377,61 @@ Python 3.12.10
 **Interpretation:** Windows lists both matching Python executables. The project virtual-environment interpreter appears first in the search order, and pip's installation path is inside this repository's `.venv`. The activated environment is therefore selected correctly. The global Python shortcut can remain installed.
 
 **Next exact action:** Inspect the repository with `Get-ChildItem -Force`, `git status --short` and `Test-Path .gitignore`. If the ignore file exists, read it before editing so existing rules are preserved. Ensure `.venv/` is ignored before adding project files.
+
+
+## 10. Repository hygiene — .gitignore created and verified
+
+### Initial diagnosis
+
+The repository did not contain a `.gitignore` file:
+
+```powershell
+Test-Path .gitignore
+# False
+```
+
+Git therefore reported the local virtual environment as untracked:
+
+```text
+?? .venv/
+```
+
+### Ignore rules added
+
+Created `.gitignore` in the repository root. It excludes:
+
+- Python bytecode and cache files.
+- Local virtual environments, including `.venv/`.
+- Test, lint and type-check caches and coverage output.
+- Python build and packaging artifacts.
+- Local environment files and secrets (`.env`, `.env.*`), while allowing a safe `.env.example`.
+- Local editor and operating-system files.
+
+### Verification
+
+Commands:
+
+```powershell
+Test-Path .gitignore
+git check-ignore -v .venv
+git status --short
+```
+
+Actual verified results:
+
+```text
+True
+.gitignore:7:.venv/     .venv
+?? .gitignore
+```
+
+**Result:** Git correctly ignores the repository-local virtual environment. The only item shown by `git status --short` is the new `.gitignore` file, which is expected before it is staged and committed. No commit has been made yet.
+
+### Engineering notes
+
+- A virtual environment is local, machine-specific generated state; it should be recreated rather than committed.
+- Dependency declarations and lock files (when introduced) belong in version control; installed packages inside `.venv/` do not.
+- Ignore rules reduce accidental exposure of local configuration, but they are not a substitute for secret management. Never place credentials in source control.
+- The `.env.example` exception is intended for placeholder variable names and non-secret examples only.
+
+**Next exact action:** Review the existing repository files and agree on a minimal initial folder structure before creating directories or installing project dependencies.

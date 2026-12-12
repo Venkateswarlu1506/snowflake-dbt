@@ -62,24 +62,44 @@ C:\Program Files\Git\cmd\git.exe
 - Git can work locally without a network connection; pushing and pulling with GitHub require connectivity.
 - PATH allows Windows to locate executables such as `git.exe` when a command is entered in PowerShell or another terminal.
 
-## 4. Next steps — pending
+## 4. Git author identity
 
-1. Configure global Git author name and email. Use a GitHub-verified email or GitHub-provided noreply address if email privacy is preferred. Never use a password or access token as the Git email.
-2. Clone `https://github.com/Venkateswarlu1506/snowflake-dbt.git`.
+Configured the global Git author identity in PowerShell:
+
+```powershell
+git config --global user.name "Venkateswarlu1506"
+git config --global user.email "157394764+Venkateswarlu1506@users.noreply.github.com"
+git config --global --list
+git config user.name
+git config user.email
+```
+
+Actual verified output:
+
+```text
+user.name=Venkateswarlu1506
+user.email=157394764+Venkateswarlu1506@users.noreply.github.com
+```
+
+The individual checks returned the same values. The GitHub-provided noreply address avoids exposing a personal email in commit metadata. These settings identify the author recorded in commits; they do not authenticate the user to GitHub.
+
+## 5. Next steps — pending
+
+1. Clone `https://github.com/Venkateswarlu1506/snowflake-dbt.git`.
 3. Verify repository status and remote configuration.
 4. Check Python installation.
 5. Create and activate a project virtual environment.
 6. Establish the initial project folder structure and `.gitignore`.
 7. Create the first feature branch and practise the workflow.
 
-## 5. Session progress
+## 6. Session progress
 
 | Item | Status |
 |---|---|
 | Git installed | Complete |
 | Git version verified | Complete |
 | Git executable path verified | Complete |
-| Git identity configured | Pending |
+| Git identity configured | Complete |
 | Repository cloned locally | Pending |
 | Python environment verified | Pending |
 | Project structure created | Pending |
@@ -87,4 +107,4 @@ C:\Program Files\Git\cmd\git.exe
 
 ---
 
-**Current checkpoint:** Git for Windows 2.56.1.windows.2 is installed and available at `C:\Program Files\Git\cmd\git.exe`.
+**Current checkpoint:** Git for Windows 2.56.1.windows.2 is installed and available at `C:\Program Files\Git\cmd\git.exe`. Global author name and GitHub noreply email are configured and verified.

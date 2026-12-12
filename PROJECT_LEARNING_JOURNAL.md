@@ -510,3 +510,14 @@ Production support includes alert triage, runbooks, incident severity, root-caus
 - **Outstanding command-resolution issue:** `where.exe python` returned `C:\Users\gundl\AppData\Local\Microsoft\WindowsApps\python.exe`, indicating the plain `python` command currently resolves to the WindowsApps alias. The version-specific `py -3.12` launcher works.
 - **Next action:** Review Windows App execution aliases for `python.exe` and `python3.exe`, reopen PowerShell, and verify command resolution. Then create the repository virtual environment and confirm `.venv/` is ignored by Git.
 - **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.
+
+
+#### Day 2 progress update — Python command resolution verified
+
+- **Runtime:** Python 3.12.10 is installed and available through the Python Installation Manager.
+- **Verified:** `py --version` and `py -3.12 --version` both return Python 3.12.10.
+- **Verified launcher path:** `where.exe py` returns `C:\Users\gundl\AppData\Local\Microsoft\WindowsApps\py.exe`; this launcher is working and should not be disabled.
+- **Verified shortcuts:** `where.exe python3` returns `C:\Users\gundl\AppData\Local\Python\bin\python3.exe`; `python --version` returns Python 3.12.10; `where.exe python` returns `C:\Users\gundl\AppData\Local\Python\bin\python.exe`.
+- **Resolution:** The plain `python` command now resolves to the Python Installation Manager shortcut rather than the Microsoft Store alias.
+- **Next exact action:** From `C:\Users\gundl\source\repos\snowflake-dbt`, create `.venv` using `py -3.12 -m venv .venv`; verify its interpreter and pip using the explicit `.venv\Scripts` paths, then activate it.
+- **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.

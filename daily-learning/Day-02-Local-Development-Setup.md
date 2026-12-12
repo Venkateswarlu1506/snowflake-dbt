@@ -336,3 +336,20 @@ Do not change LocalMachine or CurrentUser execution policy just to activate this
 | Project structure and feature branch practice | Pending |
 
 **Next exact action:** Choose either explicit interpreter usage or the temporary Process-scope activation approach. Then inspect the repository's existing files before creating or editing `.gitignore`, ensuring we preserve any existing ignore rules.
+
+
+### PowerShell activation — successful
+
+The temporary Process-scope execution-policy change was accepted, and the learner successfully activated the environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+py --version
+# Python 3.12.10
+py -m pip --version
+# pip 25.0.1 from C:\Users\gundl\source\repos\snowflake-dbt\.venv\Lib\site-packages\pip (python 3.12)
+```
+
+The PowerShell prompt displayed `(.venv)`, confirming activation. The pip path confirms package installation is targeting this repository's virtual environment. The Process-scope execution-policy setting applies only to the current PowerShell process; it is not a permanent machine-wide policy change.
+
+**Next verification:** While `(.venv)` is visible, run `python --version`, `python -m pip --version` and `where.exe python` to confirm the standard commands resolve to the environment. Then inspect the repository and existing `.gitignore` before adding any ignore rules for `.venv/`.

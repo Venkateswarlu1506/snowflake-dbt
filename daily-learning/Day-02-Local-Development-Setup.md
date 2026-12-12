@@ -285,3 +285,54 @@ Using the environment's interpreter by its explicit path verifies the environmen
 | `py`, `python` and `python3` command checks | Complete |
 | Project virtual environment | Next step — not yet verified |
 | Dependency setup and project structure | Not started |
+
+
+## 9. Project virtual environment — created and verified
+
+From the repository directory `C:\Users\gundl\source\repos\snowflake-dbt`, ran:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip --version
+```
+
+Verified output:
+
+```text
+Python 3.12.10
+pip 25.0.1 from C:\Users\gundl\source\repos\snowflake-dbt\.venv\Lib\site-packages\pip (python 3.12)
+```
+
+**Result:** The repository-local virtual environment exists, and its Python interpreter and pip are working.
+
+### PowerShell activation policy
+
+Attempted:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+PowerShell returned a `PSSecurityException` stating that script execution is disabled on this system. This is a PowerShell execution-policy restriction, not a virtual-environment creation or Python installation failure.
+
+**Safe options:**
+- The environment can be used without activation by invoking `.\.venv\Scripts\python.exe` and `.\.venv\Scripts\python.exe -m pip` explicitly.
+- If activation is preferred, a temporary, current-process-only policy can be set with `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`, then run `.\.venv\Scripts\Activate.ps1`. This does not persist after that PowerShell process closes. If organizational Group Policy prevents the change, do not attempt to override it; use the explicit interpreter path.
+
+Do not change LocalMachine or CurrentUser execution policy just to activate this project environment.
+
+### Current setup status
+
+| Item | Status |
+|---|---|
+| Git installation and identity | Complete |
+| Repository clone and remote verification | Complete |
+| Python 3.12.10 installation and command resolution | Complete |
+| `.venv` creation | Complete |
+| Virtual environment Python and pip verification | Complete |
+| PowerShell activation | Blocked by current execution policy; workaround documented |
+| `.gitignore` protection for `.venv/` | Pending |
+| Project structure and feature branch practice | Pending |
+
+**Next exact action:** Choose either explicit interpreter usage or the temporary Process-scope activation approach. Then inspect the repository's existing files before creating or editing `.gitignore`, ensuring we preserve any existing ignore rules.

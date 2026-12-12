@@ -232,3 +232,56 @@ If the plain `python` command still resolves incorrectly, inspect the Python Ins
 | Dependency setup and project structure | Not started |
 
 **Next exact action:** Disable the Microsoft Store Python execution aliases if enabled, reopen PowerShell, and verify `python --version`, `py -3.12 --version` and `where.exe python`. Then create the project virtual environment only after interpreter resolution is understood.
+
+
+### Python command-resolution issue — resolved
+
+After reviewing the Windows app execution aliases and configuring the Python Installation Manager shortcuts, the learner re-ran the checks in PowerShell.
+
+Verified commands and results:
+
+```powershell
+py --version
+# Python 3.12.10
+
+py -3.12 --version
+# Python 3.12.10
+
+where.exe py
+# C:\Users\gundl\AppData\Local\Microsoft\WindowsApps\py.exe
+
+where.exe python3
+# C:\Users\gundl\AppData\Local\Python\bin\python3.exe
+
+python --version
+# Python 3.12.10
+
+where.exe python
+# C:\Users\gundl\AppData\Local\Python\bin\python.exe
+```
+
+**Result:** Both the Python launcher and the plain `python` command work and report Python 3.12.10. The plain `python` command now resolves to the Python Installation Manager shortcut, not the Microsoft Store alias. The `py.exe` path under WindowsApps is functioning; do not disable it.
+
+### Next hands-on step — create the project virtual environment
+
+From PowerShell:
+
+```powershell
+cd C:\Users\gundl\source\repos\snowflake-dbt
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip --version
+```
+
+Using the environment's interpreter by its explicit path verifies the environment independently of global PATH settings. Next, activate it with ` .\.venv\Scripts\Activate.ps1 ` (without the leading space) and confirm that the prompt shows `(.venv)` and `python --version` reports Python 3.12.10. If PowerShell blocks activation, do not weaken machine-wide execution policy; report the exact error and use the explicit interpreter path while we diagnose it.
+
+### Updated status
+
+| Item | Status |
+|---|---|
+| Git installation and identity | Complete |
+| Repository clone and remote verification | Complete |
+| Python 3.12.10 installation | Complete |
+| `py`, `python` and `python3` command checks | Complete |
+| Project virtual environment | Next step — not yet verified |
+| Dependency setup and project structure | Not started |

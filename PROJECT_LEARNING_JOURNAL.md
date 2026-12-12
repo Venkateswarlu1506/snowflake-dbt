@@ -490,3 +490,12 @@ Production support includes alert triage, runbooks, incident severity, root-caus
 - **Pending:** Clone the repository, verify remotes/status, inspect Python installation, create a virtual environment, establish project structure and practise feature-branch workflow.
 - **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.
 - **Next exact action:** Clone `https://github.com/Venkateswarlu1506/snowflake-dbt.git` into the local source/repositories folder, then verify the working tree and remote.
+
+
+#### Day 2 progress update — local repository cloned
+- **Local path:** `C:\Users\gundl\source\repos\snowflake-dbt`.
+- **Current branch:** `main` (`git branch --show-current`).
+- **Working tree:** Clean; local branch reported up to date with `origin/main`.
+- **Remote:** `origin` fetch and push URLs both point to `https://github.com/Venkateswarlu1506/snowflake-dbt.git`.
+- **Result:** Local clone and remote configuration verified.
+- **Next exact action:** Run `py --version`, `python --version` and `where.exe python` in the repository directory to inspect the installed Python interpreter before creating `.venv`.

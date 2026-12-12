@@ -532,3 +532,14 @@ Production support includes alert triage, runbooks, incident severity, root-caus
 - **Activation issue:** `.\.venv\Scripts\Activate.ps1` was blocked by the current PowerShell execution policy. This does not invalidate the environment. We will not weaken machine-wide policy; either invoke the environment interpreter explicitly or, if permitted, use a temporary Process-scope `RemoteSigned` policy for the current PowerShell session only.
 - **Next exact action:** Select an activation approach, then inspect the existing repository contents and ignore rules before adding `.venv/` to `.gitignore`.
 - **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.
+
+
+#### Day 2 progress update — virtual environment activated successfully
+
+- **Activation:** Accepted the temporary Process-scope PowerShell execution-policy change and successfully ran `.\.venv\Scripts\Activate.ps1`.
+- **Visible confirmation:** PowerShell prompt changed to `(.venv)`.
+- **Python:** `py --version` returned Python 3.12.10.
+- **pip:** `py -m pip --version` returned pip 25.0.1 from `C:\Users\gundl\source\repos\snowflake-dbt\.venv\Lib\site-packages\pip`, confirming pip is associated with the project environment.
+- **Security note:** The execution-policy setting was scoped to the current PowerShell process, not changed machine-wide.
+- **Next exact action:** In the activated terminal, verify `python --version`, `python -m pip --version` and `where.exe python`; then inspect repository contents and existing `.gitignore` rules before adding the virtual-environment ignore pattern.
+- **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.

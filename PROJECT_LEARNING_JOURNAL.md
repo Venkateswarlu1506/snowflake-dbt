@@ -499,3 +499,14 @@ Production support includes alert triage, runbooks, incident severity, root-caus
 - **Remote:** `origin` fetch and push URLs both point to `https://github.com/Venkateswarlu1506/snowflake-dbt.git`.
 - **Result:** Local clone and remote configuration verified.
 - **Next exact action:** Run `py --version`, `python --version` and `where.exe python` in the repository directory to inspect the installed Python interpreter before creating `.venv`.
+
+
+#### Day 2 progress update — Python 3.12.10 installed
+
+- **Initial diagnosis:** Common Python installation folders and Python-related PATH entries were not found; `py` was initially unavailable and `python` displayed the Microsoft Store execution-alias message.
+- **Installation approach:** Configured the Windows Python Installation Manager and explicitly installed Python 3.12 with `py install 3.12`.
+- **Installer verification:** The manager reported successful signature verification of the official Windows runtime index, then downloaded and extracted Python 3.12.10.
+- **Verified runtime:** `py -3.12 --version` returned `Python 3.12.10`; `py list` reported Python 3.12.10, 64-bit, managed by PythonCore.
+- **Outstanding command-resolution issue:** `where.exe python` returned `C:\Users\gundl\AppData\Local\Microsoft\WindowsApps\python.exe`, indicating the plain `python` command currently resolves to the WindowsApps alias. The version-specific `py -3.12` launcher works.
+- **Next action:** Review Windows App execution aliases for `python.exe` and `python3.exe`, reopen PowerShell, and verify command resolution. Then create the repository virtual environment and confirm `.venv/` is ignored by Git.
+- **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.

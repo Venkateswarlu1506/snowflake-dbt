@@ -521,3 +521,14 @@ Production support includes alert triage, runbooks, incident severity, root-caus
 - **Resolution:** The plain `python` command now resolves to the Python Installation Manager shortcut rather than the Microsoft Store alias.
 - **Next exact action:** From `C:\Users\gundl\source\repos\snowflake-dbt`, create `.venv` using `py -3.12 -m venv .venv`; verify its interpreter and pip using the explicit `.venv\Scripts` paths, then activate it.
 - **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.
+
+
+#### Day 2 progress update — virtual environment created
+
+- **Repository path:** `C:\Users\gundl\source\repos\snowflake-dbt`.
+- **Environment creation:** `py -3.12 -m venv .venv` completed without an error.
+- **Verification:** `.\.venv\Scripts\python.exe --version` returned Python 3.12.10.
+- **Package installer:** `.\.venv\Scripts\python.exe -m pip --version` returned pip 25.0.1 from the repository-local `.venv\Lib\site-packages`.
+- **Activation issue:** `.\.venv\Scripts\Activate.ps1` was blocked by the current PowerShell execution policy. This does not invalidate the environment. We will not weaken machine-wide policy; either invoke the environment interpreter explicitly or, if permitted, use a temporary Process-scope `RemoteSigned` policy for the current PowerShell session only.
+- **Next exact action:** Select an activation approach, then inspect the existing repository contents and ignore rules before adding `.venv/` to `.gitignore`.
+- **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.

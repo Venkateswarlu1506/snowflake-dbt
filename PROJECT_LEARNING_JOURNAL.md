@@ -1,6 +1,6 @@
 # Enterprise Retail Data Engineering Project — Learning & Build Journal
 
-> **Purpose:** This is the single master document for the project. We will keep updating this file as lessons are taught, implementation is completed, tests are run, and decisions are made. Do not create separate lesson notes unless we later agree to change this rule.
+> **Purpose:** This is the master project journal for architecture, decisions and cumulative progress. Maintain one separate Markdown learning record per study day under `daily-learning/`, as requested, and update this master journal with key milestones. Do not create other standalone documentation unless agreed.
 
 ## 1. Project at a glance
 
@@ -478,3 +478,15 @@ Production support includes alert triage, runbooks, incident severity, root-caus
 - Describe the feature-branch-to-pull-request workflow.
 - Explain artifact promotion across DEV, UAT and PROD.
 - List the first checks when a deployment works in DEV but fails in UAT.
+
+
+### Day 2 — Local development setup (in progress)
+
+- **Workstation:** Windows 11; commands executed in PowerShell.
+- **Git installation:** Installed Git for Windows from the official distribution. Verified `git version 2.56.1.windows.2` and executable path `C:\Program Files\Git\cmd\git.exe`.
+- **Git author identity:** Configured and verified global `user.name=Venkateswarlu1506` and `user.email=157394764+Venkateswarlu1506@users.noreply.github.com`.
+- **Privacy/security note:** The GitHub noreply address keeps the personal email out of commit metadata. Git author identity is commit attribution, not GitHub authentication.
+- **Completed:** Git installation, PATH verification and global author identity configuration.
+- **Pending:** Clone the repository, verify remotes/status, inspect Python installation, create a virtual environment, establish project structure and practise feature-branch workflow.
+- **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.
+- **Next exact action:** Clone `https://github.com/Venkateswarlu1506/snowflake-dbt.git` into the local source/repositories folder, then verify the working tree and remote.

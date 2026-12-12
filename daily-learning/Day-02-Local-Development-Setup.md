@@ -353,3 +353,27 @@ py -m pip --version
 The PowerShell prompt displayed `(.venv)`, confirming activation. The pip path confirms package installation is targeting this repository's virtual environment. The Process-scope execution-policy setting applies only to the current PowerShell process; it is not a permanent machine-wide policy change.
 
 **Next verification:** While `(.venv)` is visible, run `python --version`, `python -m pip --version` and `where.exe python` to confirm the standard commands resolve to the environment. Then inspect the repository and existing `.gitignore` before adding any ignore rules for `.venv/`.
+
+
+### Activated Python command resolution — verified
+
+With `(.venv)` visible in PowerShell, ran:
+
+```powershell
+where.exe python
+python -m pip --version
+python --version
+```
+
+Actual output:
+
+```text
+C:\Users\gundl\source\repos\snowflake-dbt\.venv\Scripts\python.exe
+C:\Users\gundl\AppData\Local\Python\bin\python.exe
+pip 25.0.1 from C:\Users\gundl\source\repos\snowflake-dbt\.venv\Lib\site-packages\pip (python 3.12)
+Python 3.12.10
+```
+
+**Interpretation:** Windows lists both matching Python executables. The project virtual-environment interpreter appears first in the search order, and pip's installation path is inside this repository's `.venv`. The activated environment is therefore selected correctly. The global Python shortcut can remain installed.
+
+**Next exact action:** Inspect the repository with `Get-ChildItem -Force`, `git status --short` and `Test-Path .gitignore`. If the ignore file exists, read it before editing so existing rules are preserved. Ensure `.venv/` is ignored before adding project files.

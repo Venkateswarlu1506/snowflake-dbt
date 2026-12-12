@@ -553,3 +553,14 @@ Production support includes alert triage, runbooks, incident severity, root-caus
 - **Conclusion:** The active virtual environment is selected correctly; the global Python installation does not need to be removed.
 - **Next exact action:** Inspect repository files and current Git status, then read any existing `.gitignore` before preserving its rules and adding the `.venv/` exclusion.
 - **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.
+
+
+#### Day 2 progress update — .gitignore created and verified
+
+- **Initial finding:** The repository root did not contain a `.gitignore` file, so Git showed the local `.venv/` directory as untracked.
+- **Change:** Created a root-level `.gitignore` with rules for Python bytecode/cache, virtual environments, test/quality-tool output, build artifacts, local environment files/secrets, editor files and OS metadata.
+- **Secret-file rule:** `.env` and `.env.*` are ignored; `.env.example` is explicitly allowed for safe placeholders only. This is a guardrail, not a replacement for a secret manager.
+- **Verification:** `Test-Path .gitignore` returned `True`; `git check-ignore -v .venv` returned `.gitignore:7:.venv/ .venv`; `git status --short` showed only `?? .gitignore`.
+- **Conclusion:** The local virtual environment is now excluded from Git. The new ignore file is untracked and has not yet been committed.
+- **Next exact action:** Review the current repository contents and agree on the minimal initial project directory structure before creating directories or installing dependencies.
+- **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.

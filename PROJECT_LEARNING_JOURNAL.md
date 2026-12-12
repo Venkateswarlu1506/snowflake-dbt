@@ -543,3 +543,13 @@ Production support includes alert triage, runbooks, incident severity, root-caus
 - **Security note:** The execution-policy setting was scoped to the current PowerShell process, not changed machine-wide.
 - **Next exact action:** In the activated terminal, verify `python --version`, `python -m pip --version` and `where.exe python`; then inspect repository contents and existing `.gitignore` rules before adding the virtual-environment ignore pattern.
 - **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.
+
+
+#### Day 2 progress update — activated Python resolution verified
+
+- With `(.venv)` active, `where.exe python` listed the project interpreter first: `C:\Users\gundl\source\repos\snowflake-dbt\.venv\Scripts\python.exe`, followed by the global Python shortcut at `C:\Users\gundl\AppData\Local\Python\bin\python.exe`.
+- `python -m pip --version` returned pip 25.0.1 from the repository-local `.venv\Lib\site-packages`.
+- `python --version` returned Python 3.12.10.
+- **Conclusion:** The active virtual environment is selected correctly; the global Python installation does not need to be removed.
+- **Next exact action:** Inspect repository files and current Git status, then read any existing `.gitignore` before preserving its rules and adding the `.venv/` exclusion.
+- **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.

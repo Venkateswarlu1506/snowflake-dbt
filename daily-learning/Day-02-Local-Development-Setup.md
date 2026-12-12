@@ -132,3 +132,103 @@ git remote -v
 **Result:** Local clone exists, current branch is `main`, `origin` points to the intended GitHub repository, and the working tree is clean and synchronized with `origin/main` at the time of verification.
 
 **Next exact action:** Check the installed Python launcher and interpreter with `py --version`, `python --version` and `where.exe python` from the repository directory.
+
+
+## 8. Python installation — verified runtime
+
+### Initial diagnosis
+
+The following checks returned no installation directories and no Python-related PATH entries:
+
+```powershell
+Get-ChildItem "C:\Users\gundl\AppData\Local\Programs\Python" -ErrorAction SilentlyContinue
+Get-ChildItem "C:\Program Files\Python*" -ErrorAction SilentlyContinue
+$env:Path -split ';' | Where-Object { $_ -match 'Python' }
+```
+
+The commands produced no output. The initial `py --version` check also showed that the launcher was not yet available, and `python --version` invoked the Microsoft Store execution-alias message.
+
+### Python Installation Manager configuration
+
+Configured the Windows Python Installation Manager. The setup helper offered to enable Windows long-path support and add the global shortcuts directory:
+
+`C:\Users\gundl\AppData\Local\Python\bin`
+
+The manager configuration completed. The latest default runtime was not installed at that prompt; instead, the requested Python 3.12 runtime was installed explicitly.
+
+### Runtime installation
+
+Command:
+
+```powershell
+py install 3.12
+```
+
+Installer output confirmed:
+- Python Installation Manager updated to 26.5.
+- The signature for the official Windows runtime index was successfully verified.
+- Python 3.12.10 was downloaded and extracted successfully.
+
+### Verification
+
+Commands and actual results:
+
+```powershell
+py -3.12 --version
+# Python 3.12.10
+
+py list
+# Tag: 3.12[-64]
+# Name: Python 3.12.10
+# Managed By: PythonCore
+# Version: 3.12.10
+```
+
+**Result:** Python 3.12.10 (64-bit) is installed and registered with the Python Installation Manager.
+
+### Windows command-resolution issue
+
+Command:
+
+```powershell
+where.exe python
+```
+
+Returned:
+
+```text
+C:\Users\gundl\AppData\Local\Microsoft\WindowsApps\python.exe
+```
+
+This indicates that the `python` command currently resolves to the WindowsApps execution alias, not necessarily the installed CPython executable. The version-specific launcher command `py -3.12` is verified and works.
+
+**Next action:** Review Windows Settings → Apps → Advanced app settings → App execution aliases. Turn off the Microsoft Store aliases for `python.exe` and `python3.exe` if enabled. Open a fresh PowerShell session and verify:
+
+```powershell
+python --version
+py -3.12 --version
+where.exe python
+```
+
+If the plain `python` command still resolves incorrectly, inspect the Python Installation Manager's actual runtime paths and configure PATH based on those paths; do not guess an installation directory.
+
+### Lessons learned
+
+- A source archive such as `Python-3.12.16.tar.xz` is not a Windows executable installer.
+- The Python Installation Manager can install a specific runtime version using `py install 3.12`.
+- `py -3.12` can launch a managed runtime even when the plain `python` command is affected by a Windows execution alias.
+- Verify both the runtime and command resolution; successful installation does not guarantee that every command resolves to the same executable.
+
+### Current status
+
+| Item | Status |
+|---|---|
+| Git installation and identity | Complete |
+| Repository clone and remote verification | Complete |
+| Python 3.12.10 (64-bit) installed | Complete |
+| Python launcher verification | Complete |
+| Plain `python` command resolution | In progress — WindowsApps alias currently returned |
+| Project virtual environment | Not started |
+| Dependency setup and project structure | Not started |
+
+**Next exact action:** Disable the Microsoft Store Python execution aliases if enabled, reopen PowerShell, and verify `python --version`, `py -3.12 --version` and `where.exe python`. Then create the project virtual environment only after interpreter resolution is understood.

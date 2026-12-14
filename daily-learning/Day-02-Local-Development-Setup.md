@@ -513,3 +513,103 @@ This marks `retail_data_platform` as a regular Python package. An empty initiali
 | First application module and automated test | Pending |
 
 **Next exact action:** Inspect the new file and Git changes, then add project packaging metadata and verify imports through an editable installation before writing business logic.
+
+
+---
+
+## 15. Python project configuration and editable installation — verified
+
+Created the project packaging metadata in the repository-root `pyproject.toml`.
+
+Key configuration:
+- Build backend: setuptools.
+- Package source layout: `src/`.
+- Project name: `retail-data-platform`.
+- Version: `0.1.0`.
+- Minimum Python version: `3.12`.
+- Development extra: `pytest>=8`.
+- Pytest discovery configured for the `tests/` directory and `test_*.py` files.
+
+Installed the project in editable mode from the activated virtual environment:
+
+```powershell
+python -m pip install -e .
+python -m pip install -e ".[dev]"
+```
+
+**Verified result:** Installation completed successfully, and importing `retail_data_platform` resolved to the package under `src/retail_data_platform/__init__.py`. Pytest and its dependencies were installed in the project virtual environment.
+
+**Concept:** An editable installation makes the local source package importable without copying it into site-packages on every code change. The project metadata declares how the package is built and which Python version/dependencies it expects.
+
+## 16. Initial application modules and automated tests
+
+Created and exercised the first reusable application modules:
+
+- `customer_validation.py`: validates that a customer ID is a string containing at least one non-whitespace character.
+- `file_handler.py`: reads a UTF-8 customer file, logs the operation, and logs/re-raises file-not-found and permission errors.
+- `run_context.py`: manages execution context using Python `ContextVar`, with separate run ID and correlation ID values, UUID generation, set/get/reset operations, and typed context tokens.
+- `logging_config.py`: configures environment-dependent log levels, console and rotating-file handlers, structured JSON formatting, and a logging context filter that attaches run and correlation IDs.
+- `scripts/run_concurrent_demo.py`: demonstrates two asynchronous pipeline executions with independent run IDs and a shared correlation ID.
+- Automated tests are maintained under `tests/`.
+
+### Test verification
+
+Final command:
+
+```powershell
+python -m pytest
+```
+
+Final verified result:
+
+```text
+collected 29 items
+29 passed in 0.14s
+```
+
+The 29 tests cover customer-ID validation, missing-file handling, logging configuration/JSON formatting, and run/correlation context generation, set/get/reset behavior and asynchronous task isolation.
+
+### Concurrent logging demonstration
+
+Ran:
+
+```powershell
+python scripts\\run_concurrent_demo.py
+```
+
+**Observed result:** Both simulated pipelines completed. Their JSON log records contained:
+- Different `run_id` values for CUSTOMER_PIPELINE and ORDER_PIPELINE.
+- The same `correlation_id` across both pipelines.
+- Structured fields including UTC timestamp, severity, logger, message, module, function and source line.
+
+This verifies context propagation for the demonstrated asyncio workflow. It is a local learning demonstration, not yet cross-service tracing across ADF, ADLS, Snowflake or dbt.
+
+## 17. Day 2 completion summary
+
+| Area | Final status |
+|---|---|
+| Git for Windows and author identity | Complete |
+| GitHub clone, remote and authentication | Complete |
+| `develop` and feature branch workflow | Practised |
+| Python 3.12.10 | Installed and verified |
+| Project `.venv` | Created and activated |
+| `.gitignore` | Created; virtual environment and local artifacts ignored |
+| Initial project folders and `src/` package | Created |
+| `pyproject.toml` and editable install | Complete |
+| Initial Python modules | Implemented |
+| Pytest setup and automated tests | Complete — 29 passed |
+| Structured JSON logging | Implemented |
+| Run ID and correlation ID context | Implemented and demonstrated |
+| Azure/Snowflake resources | Not provisioned; intentionally deferred |
+
+### Important scope note
+
+The logging work completed here is a foundational local implementation. Production observability still requires additional capabilities when the platform is integrated: sensitive-data masking, centralized log collection, service-to-service trace propagation, pipeline audit/metrics, alerting, access controls and operational runbooks. These are deliberately deferred until the real ingestion workflow and cloud services provide the necessary context.
+
+No paid Azure or Snowflake resources were provisioned during Day 2.
+
+## 18. Day 2 exit criteria — met
+
+Day 2 is considered complete because the local development environment is usable, the Python project is installable, core modules can be imported, automated tests pass, and structured logs demonstrate independent run IDs with a shared correlation ID.
+
+**Next learning session:** Day 3 — implement the first customer CSV ETL pipeline. The planned first increment is to read synthetic customer records, apply explicit validation rules, separate accepted and rejected rows, write output files, and test the pipeline. Day 3 implementation has not been recorded as completed in this document.

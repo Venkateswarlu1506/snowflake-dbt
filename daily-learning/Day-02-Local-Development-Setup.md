@@ -435,3 +435,81 @@ True
 - The `.env.example` exception is intended for placeholder variable names and non-secret examples only.
 
 **Next exact action:** Review the existing repository files and agree on a minimal initial folder structure before creating directories or installing project dependencies.
+
+
+## 11. Git branching, authentication and first commit — verified
+
+### Branch workflow
+- Created local integration branch `develop` from `main`.
+- Configured Git Credential Manager as the global HTTPS credential helper with `git config --global credential.helper manager`.
+- Verified Git Credential Manager version 3.1.0 and completed GitHub sign-in.
+- Pushed `develop` to GitHub and configured upstream tracking with `git push -u origin develop`.
+- Created short-lived feature branch `feature/DE-001-project-structure` from `develop`.
+
+### First repository-hygiene commit
+- Staged and reviewed `.gitignore` using `git add .gitignore` and `git diff --cached`.
+- Committed with message: `chore: add Python and local environment gitignore rules`.
+- Commit: `e363a91`.
+- Pushed successfully to `origin/develop`.
+- Verified `git status`: branch up to date with `origin/develop`; working tree clean.
+- Verified `git log -1 --oneline`: `e363a91 (HEAD -> develop, origin/develop)`.
+
+### Concepts
+- `git add` stages selected changes; `git diff --cached` reviews the staged snapshot; `git commit` records it locally; `git push` publishes it to the remote.
+- Git Credential Manager handles HTTPS authentication; Git author name/email only identify commit attribution.
+- A feature branch isolates a unit of work for review and merge into the integration branch.
+
+## 12. Initial project structure — created
+
+Created these directories on `feature/DE-001-project-structure`:
+
+```text
+config/
+data/sample/
+scripts/
+src/retail_data_platform/
+tests/
+```
+
+Existing repository content also includes `daily-learning/`, `.gitignore`, `README.md` and `PROJECT_LEARNING_JOURNAL.md`.
+
+**Design rationale**
+- `config/`: non-secret configuration and safe examples.
+- `data/sample/`: synthetic learning datasets only.
+- `scripts/`: operational and developer utilities.
+- `src/retail_data_platform/`: reusable Python application package.
+- `tests/`: automated tests.
+- Defer `dbt/` until its supported scaffold is generated with `dbt init`; defer `.github/workflows/` until CI/CD is introduced.
+- No cloud resources or paid services have been provisioned during local setup.
+
+## 13. Python package initializer — created
+
+Created the empty file:
+
+```text
+src/retail_data_platform/__init__.py
+```
+
+This marks `retail_data_platform` as a regular Python package. An empty initializer is valid; package-level exports and initialization code will be added only when needed.
+
+### Python import and src-layout concept
+- A Python module is generally a `.py` file that can be imported.
+- A package organizes related modules into a namespace.
+- In a `src/` layout, the source package is not automatically importable just because the terminal is at the repository root. We will configure the project correctly with packaging metadata (such as `pyproject.toml`) and an editable installation rather than relying on fragile path manipulation.
+- The `tests/` directory will hold automated checks separate from application code.
+
+## 14. Updated checkpoint
+
+| Item | Status |
+|---|---|
+| Git, GitHub authentication and remote | Complete |
+| `develop` branch pushed and tracking remote | Complete |
+| `.gitignore` committed and pushed | Complete — `e363a91` |
+| Feature branch created | Complete — `feature/DE-001-project-structure` |
+| Initial directories created | Complete |
+| `__init__.py` created | Complete |
+| Python package/import behavior | Introduced; hands-on verification pending |
+| Packaging metadata and editable install | Pending |
+| First application module and automated test | Pending |
+
+**Next exact action:** Inspect the new file and Git changes, then add project packaging metadata and verify imports through an editable installation before writing business logic.

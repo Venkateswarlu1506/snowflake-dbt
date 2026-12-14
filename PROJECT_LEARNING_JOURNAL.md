@@ -564,3 +564,17 @@ Production support includes alert triage, runbooks, incident severity, root-caus
 - **Conclusion:** The local virtual environment is now excluded from Git. The new ignore file is untracked and has not yet been committed.
 - **Next exact action:** Review the current repository contents and agree on the minimal initial project directory structure before creating directories or installing dependencies.
 - **Daily detail:** `daily-learning/Day-02-Local-Development-Setup.md`.
+
+
+#### Day 2 progress update — Git workflow and initial Python project structure
+
+- **GitHub authentication:** Configured Git Credential Manager (`manager`), verified version 3.1.0, and completed GitHub sign-in. HTTPS push succeeded.
+- **Branch workflow:** Created and pushed `develop`, configured upstream tracking, then created `feature/DE-001-project-structure` for the initial project-structure work.
+- **First commit:** Staged and reviewed `.gitignore`, committed it as `e363a91` (`chore: add Python and local environment gitignore rules`), and pushed it to `origin/develop`. Verified the local branch is up to date and the working tree is clean after the push.
+- **Initial directories created on the feature branch:** `config/`, `data/sample/`, `scripts/`, `src/retail_data_platform/` and `tests/`.
+- **Python package:** Created the empty `src/retail_data_platform/__init__.py` initializer. An empty initializer is valid; it marks the directory as a regular Python package.
+- **Architecture rationale:** `src/` holds reusable application code; `tests/` holds automated checks; `data/sample/` is reserved for synthetic learning data; `config/` must not contain secrets. Defer `dbt/` until `dbt init` and `.github/workflows/` until the CI/CD phase.
+- **Python packaging concept:** Because this is a `src/` layout, we will configure package discovery and an editable install using project packaging metadata rather than adding fragile working-directory or `sys.path` workarounds.
+- **Cost/security:** No Azure or Snowflake resources have been provisioned. No credentials or real customer data belong in the repository.
+- **Next:** Inspect the new files and Git status, establish packaging metadata, verify package imports in the virtual environment, then create the first small application module and automated test.
+- **Daily detail:** [Day 2 — Local Development Setup](daily-learning/Day-02-Local-Development-Setup.md).

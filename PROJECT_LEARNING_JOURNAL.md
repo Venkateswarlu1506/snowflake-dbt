@@ -622,3 +622,20 @@ Coverage includes customer-ID validation, missing-file handling, logging configu
 **Scope clarification:** This is the local engineering foundation, not a claim that production observability is finished. Sensitive-data masking, centralized monitoring, cross-service trace propagation, pipeline audit metrics, alerting and runbooks will be added when the end-to-end platform is implemented. No paid Azure or Snowflake resources were provisioned during Day 2.
 
 **Next:** Day 3 — build the first customer CSV ETL pipeline using synthetic data: extract records, validate business rules, route accepted/rejected records, write outputs and test the complete workflow. Day 3 has not yet started.
+
+
+## 13. Learning restart agreement — 2026-12-14
+
+The learner has explicitly restarted the learning sequence from the beginning while preserving all existing repository code, commits and learning history. The restart is a curriculum reset, not a destructive repository reset.
+
+- **Study capacity:** Approximately 2 hours per day.
+- **Source of truth for the full syllabus:** [End-to-End Enterprise Data Engineering Curriculum](docs/END_TO_END_CURRICULUM.md).
+- **Sequence:** Phase 1, Lesson 1. Do not skip ahead based on prior work.
+- **Lesson workflow:** Explain concepts and business purpose; show architecture and alternatives; make and explain a project decision; implement the practical work; validate it; document it.
+- **GitHub requirement:** Every lesson's useful concepts and project artefacts must be documented in the repository. Each learning day requires a daily note and a master-journal update, followed by reviewed commit/push and verification.
+- **Questions:** The learner may pause at any point to ask questions. Resume from the exact interrupted concept or implementation step.
+- **Existing work:** The Python project foundation, tests, logging and customer CSV ETL are preserved as historical foundation. They are not treated as completed lessons in the restarted sequence unless revisited and assessed.
+- **Future direction:** After the core data engineering platform is implemented and validated, plan a separate AI extension. Candidate use cases include governed natural-language analytics, RAG over approved documents, semantic document search and AI-assisted data-quality/incident analysis. No AI services or extra costs are to be introduced before a separate design and approval.
+- **Budget:** Free-only. No paid upgrade, spending-limit removal or potentially billable cloud deployment without explicit explanation and approval.
+- **Current status:** Restart baseline documented; Phase 1, Lesson 1 has not yet begun.
+- **Next exact action:** Begin Phase 1, Lesson 1 — define data engineering, distinguish the data engineering lifecycle from SDLC, and map the retail business scenario's data flow. Record the lesson in a new daily-learning entry and this journal.

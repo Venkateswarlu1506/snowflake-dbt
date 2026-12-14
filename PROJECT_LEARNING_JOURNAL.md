@@ -639,3 +639,13 @@ The learner has explicitly restarted the learning sequence from the beginning wh
 - **Budget:** Free-only. No paid upgrade, spending-limit removal or potentially billable cloud deployment without explicit explanation and approval.
 - **Current status:** Restart baseline documented; Phase 1, Lesson 1 has not yet begun.
 - **Next exact action:** Begin Phase 1, Lesson 1 — define data engineering, distinguish the data engineering lifecycle from SDLC, and map the retail business scenario's data flow. Record the lesson in a new daily-learning entry and this journal.
+
+
+### Restart Day 01 — Data engineering and the data lifecycle (in progress)
+- **Date:** 2026-12-14.
+- **Curriculum:** Phase 1, Lesson 1.
+- **Topics introduced:** Definition and business purpose of data engineering; data engineering lifecycle; retail order example; distinction between data engineering lifecycle and SDLC; continuous engineering responsibilities.
+- **Daily learning note:** [Day 01 — Data Engineering Lifecycle](daily-learning/Day-01-Data-Engineering-Lifecycle.md).
+- **Status:** In progress. Learner knowledge-check answers and assessment are pending.
+- **Implementation status:** This first lesson is conceptual. No cloud services have been provisioned and no new pipeline has been claimed as implemented.
+- **Next exact action:** Review the learner's answers to the five knowledge-check questions in the daily note, clarify any gaps, and then map the retail business scenario and source-system inventory.
